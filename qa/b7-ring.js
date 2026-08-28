@@ -76,7 +76,12 @@ async page => {
         for (let i = 0; i < pts.length; i += 3) {
           const dx = pts[i] - x, dz = pts[i + 2] - z;
           if (dx * dx + dz * dz > 100) continue;
-          if (pts[i + 1] < y0 + 0.30 || pts[i + 1] > y0 + 25) continue;
+          // JUDGE BY THE RADIUS, NOT BY THE ORIGIN HEIGHT. A y0 + 0.30 floor
+          // here dropped every field wall, shrub and coffee bush in Pasto,
+          // because they are all PLACED at ground level and grow upward from
+          // it - the origin is at y0 - 0.06. That read a dressed hillside as
+          // 0 per cent. The 0.40 m radius test above is what excludes crumbs.
+          if (pts[i + 1] < y0 - 4 || pts[i + 1] > y0 + 25) continue;
           near.push(pts[i], pts[i + 2]);
           if (near.length > 400) break;
         }
@@ -101,7 +106,7 @@ async page => {
         let n = 0;
         for (let i = 0; i < pts.length; i += 3) {
           const dx = pts[i] - x, dz = pts[i + 2] - z;
-          if (dx * dx + dz * dz <= 64 && pts[i + 1] > 0.30) { n++; if (n >= 3) break; }
+          if (dx * dx + dz * dz <= 64) { n++; if (n >= 3) break; }
         }
         if (n >= 3) eastFull++;
       }
