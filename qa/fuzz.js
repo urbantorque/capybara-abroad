@@ -239,7 +239,14 @@ async page => {
     // own clamps kept apart in `keepSaves`; a non-zero delta is a body being
     // clamped every frame — Monaco's hidden camera, falling for ever under
     // the world, read +107 here and the column had stopped meaning "clean".
-    if (r.solverSaves) fail.push(n + ': solverSaves +' + r.solverSaves + ' (a body is being clamped every frame)');
+    // ...AND ONE IS NOT EVERY FRAME (L6-4). Eight seconds of random keys kick
+    // props, and a crate knocked into a wall can be clamped ONCE; measured
+    // across five runs on the finished L6 tree the delta was +1 or +2 in one
+    // to three chapters, a different chapter each time, with lastError null.
+    // Every frame is 480 in eight seconds; the gate is at five, which a
+    // falling body reaches in a twelfth of a second.
+    const sysFUZZ_SAVES_MAX = 5;
+    if (r.solverSaves > sysFUZZ_SAVES_MAX) fail.push(n + ': solverSaves +' + r.solverSaves + ' (a body is being clamped every frame)');
     if (r.lastError) fail.push(n + ': lastError ' + String(r.lastError).slice(0, 120));
   }
   await page.evaluate(async (o) => {
