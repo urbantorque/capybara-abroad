@@ -11,7 +11,8 @@ try {
     const source = await (await fetch('/src/palawan.js')).text();
     const tick = source.match(/function palMantaContourTick\([^]*?\n\}/)?.[0];
     if (!tick || !g.palawan?.mantaContourAudit) throw new Error('Actual manta writer/audit unavailable');
-    const raw = g.tick, old = { flag: g.state.noMantaContour, rung: g.state.perfRung, round: g.state.noRound };
+    const raw = g.tick, old = { flag: g.state.noMantaContour, rung: g.state.perfRung, round: g.state.noRound,
+      anatomy: g.state.noMantaAnatomy };
     g.tick = () => {};
     let renderer, canvas;
     const cloned = new Map(), materials = [], isolatedMeshes = [];
@@ -32,11 +33,14 @@ try {
       };
       const mode = (flag, rung = 0, round = false) => {
         g.state.noMantaContour = flag; g.state.perfRung = rung; g.state.noRound = round;
+        g.state.noMantaAnatomy = true; // keep this E8 instrument on its accepted geometry
         raw(0, false); return collect();
       };
       const before = mode(true), ids = before.audit.rows.map(r => r.uuid);
       const bases = ids.map(id => before.map.get(id).geometry), baseMaterials = ids.map(id => before.map.get(id).material);
       const after = mode(false), lives = ids.map(id => after.map.get(id).geometry);
+      if (after.audit.anatomy || after.audit.rows.reduce((n, r) => n + r.actualTriangles, 0) !== 1072)
+        throw new Error('E8 fixture must cut E9 anatomy and retain1072 triangles');
       const smooth = after.map.get(ids[0]).material;
       if (new Set(bases).size !== 3 || new Set(lives).size !== 3 || bases.some((b, i) => b === lives[i]))
         throw new Error('Expected three distinct inherited/live geometry pairs shared by two mantas');
@@ -57,6 +61,7 @@ try {
       for (const name of ['live', 'flag', 'rung', 'noRound']) {
         let reads = 0, writes = 0;
         const game = { state: {
+          noMantaAnatomy: true,
           get noMantaContour() { reads++; return name === 'flag'; },
           get perfRung() { return name === 'rung' ? 1 : 0; },
           get noRound() { return name === 'noRound'; }
@@ -69,7 +74,7 @@ try {
           } };
         });
         const step = new Function('palMantaContours', 'palMantaSmoothMat',
-          `let palMantaContourOn=false,palMantaSmoothOn=false;${tick};return palMantaContourTick;`)(rows, smooth);
+          `let palMantaContourOn=false,palMantaSmoothOn=false,palMantaAnatomyOn=false;${tick};return palMantaContourTick;`)(rows, smooth);
         for (let i = 0; i < 10000; i++) step(game);
         reads = 0; writes = 0;
         fixtures.push({ name, times: [], step: () => step(game), result: () => ({ mode: name, reads, writes,
@@ -180,6 +185,7 @@ try {
       for (const material of materials) material.dispose();
       renderer?.dispose(); renderer?.forceContextLoss(); canvas?.remove();
       g.state.noMantaContour = old.flag; g.state.perfRung = old.rung; g.state.noRound = old.round;
+      g.state.noMantaAnatomy = old.anatomy;
       raw(0, false); g.tick = raw;
     }
   });
