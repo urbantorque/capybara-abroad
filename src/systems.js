@@ -25616,6 +25616,18 @@ export function createSystems(game) {
     more.appendChild(moreLeg);
     p1El.appendChild(more);
   }
+  // The two store links start in the HTML so they also work when WebGL fails.
+  // Move the same links onto the title card and let the browser handle them.
+  const itchEditions = document.getElementById('itch-editions');
+  if (itchEditions) {
+    p1El.appendChild(itchEditions);
+    for (const link of itchEditions.querySelectorAll('a')) {
+      link.addEventListener('pointerdown', e => e.stopPropagation());
+      link.addEventListener('keydown', e => {
+        if (e.key === 'Enter') e.stopPropagation();
+      });
+    }
+  }
   // ---- THE RAIL STOPS NAMING KEYS THAT ARE NOW BUTTONS (T2) -------------
   // It said "ENTER begin · → choose a place · M sound · N music". The first
   // two are the two buttons directly above it, so the card was printing a

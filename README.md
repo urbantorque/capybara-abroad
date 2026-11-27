@@ -1,9 +1,16 @@
 # Capybara Abroad
 
-**Play in your browser: https://urbantorque.github.io/capybara-abroad/**.
-It's one file: no install, no account, and it saves in your browser.
+Steal a sandwich in Sydney, take the ferry at Circular Quay or ride a manta in
+Palawan. Capybara Abroad is a cosy exploration game for desktop browsers.
 
-A cosy, mischievous travel game. A capybara follows a traveller's bag
+| Edition on itch.io | What you get |
+| --- | --- |
+| [Play the free Capybara Abroad browser demo](https://urbantorque.itch.io/capybara-abroad-demo) | Sydney, Circular Quay, Kyoto and Palawan. Play with a keyboard and mouse, with no download. |
+| [Buy the full Capybara Abroad offline game](https://urbantorque.itch.io/capybara-abroad) | All 19 places, the complete Story and Free Roam, in a download that plays offline. You can bring your demo journey with you. |
+
+The [public development build](https://urbantorque.github.io/capybara-abroad/) also plays in a browser.
+
+A capybara follows a traveller's bag
 through nineteen real places and brings one memory home from each, for the
 shelf in Sydney's Botanic Gardens. On the way it knocks things over, steals
 hats and gets chased, and an ibis from the Gardens keeps trying to steal its

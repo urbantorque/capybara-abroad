@@ -14,8 +14,16 @@
      The touch layer holds one MENU button and no drag-stick, so there is no
      gesture left for a stray pinch to interrupt. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capybara Abroad</title>
-<meta name="description" content="A physics sandbox where a mischievous capybara terrorises nineteen places.">
+<title>Capybara Abroad | Free Browser Demo &amp; Full Offline Game</title>
+<meta name="description" content="Steal a sandwich in Sydney and ride a manta in Palawan. Play four places in the free desktop browser demo, or buy the full 19-place adventure to play offline.">
+<link rel="canonical" href="https://urbantorque.github.io/capybara-abroad/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://urbantorque.github.io/capybara-abroad/">
+<meta property="og:title" content="Capybara Abroad | Free Browser Demo &amp; Full Offline Game">
+<meta property="og:description" content="A capybara has the ferry controls. Try four places free in your desktop browser, or take the full 19-place adventure offline.">
+<meta property="og:image" content="https://urbantorque.github.io/capybara-abroad/kyoto-torii.jpg">
+<meta property="og:image:alt" content="The red torii gates in Kyoto in Capybara Abroad">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#cfe8ef">
 <!-- A capybara, at 32 px, in the palette. Inline so the game stays a single
      file with no external asset of any kind — and so the browser stops asking
@@ -68,6 +76,12 @@
   #boot .sub { margin-top:6px; font-size:clamp(11px,2.4vw,14px); letter-spacing:.42em;
           text-transform:uppercase; color:#9e5f53; font-weight:700; }
   #boot.hidden { opacity:0; pointer-events:none; }
+  #itch-editions { display:flex; flex-wrap:wrap; justify-content:center;
+          gap:2px 16px; margin:8px auto 0; text-align:center; }
+  #itch-editions a { display:inline-flex; align-items:center; min-height:32px;
+          font:600 13px/1.4 "Trebuchet MS",sans-serif; color:#3a332c;
+          text-decoration:underline; text-underline-offset:.2em; }
+  #itch-editions a:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 
   /* ---- THE SPINNER IS THE ORNAMENT, BREATHING ---------------------------
      A rotating ring is the one shape in this whole product that says
@@ -163,6 +177,10 @@
       <div><button type="button" id="failgo">Try again</button></div>
       <div class="detail" id="faildetail"></div>
     </div>
+    <nav id="itch-editions" aria-label="Capybara Abroad editions on itch.io">
+      <a href="https://urbantorque.itch.io/capybara-abroad-demo">Play the free 4-place browser demo</a>
+      <a href="https://urbantorque.itch.io/capybara-abroad">Buy the full 19-place offline game</a>
+    </nav>
   </div>
 </div>
 <div id="hud"></div>
